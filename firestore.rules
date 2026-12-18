@@ -7,8 +7,8 @@ service cloud.firestore {
     function isCouple() {
       return request.auth != null &&
         request.auth.token.email in [
-          'email-kamu@gmail.com',
-          'email-pasanganmu@gmail.com'
+          'email-rajaasimbolon07@gmail.com',
+          'email-jiskaos@gmail.com'
         ];
     }
 
