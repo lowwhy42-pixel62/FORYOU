@@ -1,0 +1,1 @@
+Taruh foto utama kamu di sini dengan nama: hero.jpg (otomatis dipanggil dari css/style.css)

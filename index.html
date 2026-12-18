@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Latar foto (dipanggil dari CSS: assets/img/hero.jpg) -->
+<div class="bg-photo"></div>
+<div class="bg-overlay"></div>
+<div class="petals petals-left"></div>
+<div class="petals petals-right"></div>
+
+<!-- ===== LOGIN ===== -->
+<div id="loginOverlay" class="overlay show">
+  <form id="loginForm" class="glass login-box">
+    <div class="script big">For You ♡</div>
+    <p class="muted">Masuk untuk membuka dunia kita berdua</p>
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPass" placeholder="Kata sandi" required>
+    <button class="btn primary" type="submit">Masuk</button>
+    <p id="loginErr" class="err"></p>
+  </form>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<header class="topbar">
+  <a class="brand" href="#home"><span class="heart-ico">♡</span><span class="script">For You ♡</span></a>
+  <nav class="glass nav" id="nav">
+    <a href="#home" data-page="home" class="active">🏠 Home</a>
+    <a href="#galeri" data-page="galeri">🖼️ Galeri</a>
+    <a href="#pesan" data-page="pesan">✉️ Pesan</a>
+    <a href="#kenangan" data-page="kenangan">📅 Kenangan</a>
+    <a href="#profil" data-page="profil">👤 Profil</a>
+  </nav>
+  <div class="glass music" id="musicBtn">
+    <span>🎵</span><span class="music-title">Our Love Song</span>
+    <button id="playPause" class="round" aria-label="putar/jeda">▶</button>
+  </div>
+</header>
+
+<audio id="song" loop src="assets/audio/song.mp3"></audio>
+
+<main>
+  <!-- ===== HOME ===== -->
+  <section id="page-home" class="page active">
+    <div class="home-grid">
+      <div class="hero-text">
+        <div class="script welcome">Selamat Datang di</div>
+        <h1 class="script title">For You <span class="outline-heart">♡</span></h1>
+        <p class="tagline">Terima kasih sudah menjadi bagian<br>dari cerita hidupku. ♡</p>
+        <a href="#galeri" class="btn glass-btn">🖼️ Lihat Kenangan Kita <span>›</span></a>
+        <div class="script iloveyou">I Love You ♡</div>
+      </div>
+
+      <aside class="side">
+        <div class="glass counter-card">
+          <div class="counter-head">📆 Kita sudah bersama selama:</div>
+          <div class="counter-num" id="dayCount">0</div>
+          <div class="script counter-unit">Hari ♡</div>
+          <div class="counter-foot">Dan semoga terus bertambah... ♡</div>
+        </div>
+        <div class="glass quick">
+          <a href="#galeri">🖼️ Galeri Foto <span>›</span></a>
+          <a href="#pesan">✉️ Pesan Manis <span>›</span></a>
+          <a href="#" id="surpriseBtn">🎁 Kejutan Spesial <span>›</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== GALERI ===== -->
+  <section id="page-galeri" class="page">
+    <div class="page-head">
+      <h2 class="script">Galeri Foto</h2>
+      <label class="btn primary">+ Kirim Foto
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </label>
+    </div>
+    <div class="glass add-box" id="captionBox" hidden>
+      <img id="photoPreview" alt="preview">
+      <input type="text" id="photoCaption" placeholder="Tulis keterangan foto...">
+      <div class="row">
+        <button class="btn primary" id="photoSend">Kirim</button>
+        <button class="btn ghost" id="photoCancel">Batal</button>
+      </div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ===== PESAN ===== -->
+  <section id="page-pesan" class="page">
+    <div class="page-head"><h2 class="script">Pesan Manis</h2></div>
+    <div class="glass chat">
+      <div class="chat-list" id="chatList"></div>
+      <form id="chatForm" class="chat-form">
+        <label class="round attach" title="Kirim foto">📎
+          <input type="file" id="chatImg" accept="image/*" hidden>
+        </label>
+        <input type="text" id="chatInput" placeholder="Kabarkan sesuatu untuk dia... ♡" autocomplete="off">
+        <button class="btn primary" type="submit">Kirim</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== KENANGAN ===== -->
+  <section id="page-kenangan" class="page">
+    <div class="page-head"><h2 class="script">Kenangan Kita</h2></div>
+    <form id="memForm" class="glass add-box mem-form">
+      <input type="text" id="memTitle" placeholder="Judul kenangan" required>
+      <input type="date" id="memDate" required>
+      <textarea id="memNote" placeholder="Ceritakan kenangannya..." rows="2"></textarea>
+      <button class="btn primary" type="submit">Simpan Kenangan</button>
+    </form>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ===== PROFIL ===== -->
+  <section id="page-profil" class="page">
+    <div class="page-head"><h2 class="script">Profil</h2></div>
+    <div class="profiles">
+      <form id="profForm" class="glass prof-card">
+        <label class="avatar-wrap">
+          <img id="myAvatar" src="assets/img/avatar.svg" alt="avatar">
+          <input type="file" id="avatarInput" accept="image/*" hidden>
+          <small>ganti foto</small>
+        </label>
+        <input type="text" id="profName" placeholder="Nama panggilan">
+        <textarea id="profBio" rows="2" placeholder="Bio singkat"></textarea>
+        <label class="muted small">Tanggal jadian</label>
+        <input type="date" id="profStart">
+        <button class="btn primary" type="submit">Simpan Profil</button>
+        <button class="btn ghost" type="button" id="logoutBtn">Keluar</button>
+      </form>
+      <div class="glass prof-card" id="partnerCard">
+        <img id="partnerAvatar" class="partner-av" src="assets/img/avatar.svg" alt="">
+        <h3 id="partnerName">Pasanganmu</h3>
+        <p class="muted" id="partnerBio">Belum ada bio ♡</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="glass made">♡ Made with ♥ just for you.</div></footer>
+<button id="toTop" class="round to-top">↑</button>
+
+<!-- modal -->
+<div id="modal" class="overlay"><div class="glass modal-box"><div id="modalBody"></div><button class="btn primary" id="modalClose">Tutup</button></div></div>
+<div id="lightbox" class="overlay"><img id="lightImg" alt=""></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

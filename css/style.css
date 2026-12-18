@@ -1,0 +1,193 @@
+/* ===== For You — tema biru neon romantis ===== */
+:root{
+  --bg:#050d24;
+  --blue:#3b82ff;
+  --blue-soft:#7fb0ff;
+  --glass:rgba(14,34,92,.42);
+  --glass-line:rgba(120,170,255,.35);
+  --text:#eef4ff;
+  --muted:#a9bde6;
+  --glow:0 0 18px rgba(59,130,255,.75),0 0 42px rgba(59,130,255,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',system-ui,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.script{font-family:'Great Vibes','Dancing Script',cursive;font-weight:400}
+
+/* ===== FOTO LATAR — dipanggil lewat CSS dari folder assets ===== */
+.bg-photo{
+  position:fixed;inset:0;z-index:-3;
+  background:
+    url("../assets/img/hero.jpg") center/cover no-repeat,
+    url("../assets/img/hero.svg") center/cover no-repeat,
+    linear-gradient(135deg,#0a1a4a,#050d24);
+}
+.bg-overlay{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 20% 40%,rgba(5,13,36,.78),transparent 60%),
+    linear-gradient(180deg,rgba(5,13,36,.55),rgba(5,13,36,.25) 40%,rgba(5,13,36,.8));
+}
+/* bunga biru dekoratif di pojok (ganti file bila punya sendiri) */
+.petals{position:fixed;z-index:-1;width:340px;height:340px;pointer-events:none;
+  background:url("../assets/img/flower.svg") center/contain no-repeat;opacity:.9}
+.petals-left{left:-90px;bottom:-90px}
+.petals-right{right:-90px;bottom:-90px;transform:scaleX(-1)}
+
+/* ===== komponen kaca ===== */
+.glass{
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  border-radius:22px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 0 22px rgba(59,130,255,.25),inset 0 0 18px rgba(80,140,255,.12);
+}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:11px 22px;border-radius:999px;border:1px solid var(--glass-line);
+  font:500 .95rem 'Poppins',sans-serif;color:var(--text);cursor:pointer;
+  background:transparent;transition:.2s;
+}
+.btn.primary{background:linear-gradient(135deg,#2f6bff,#4d8dff);border-color:transparent;box-shadow:0 0 18px rgba(59,130,255,.6)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:var(--glow)}
+.btn.ghost:hover,.glass-btn:hover{background:rgba(59,130,255,.25)}
+.glass-btn{background:var(--glass);backdrop-filter:blur(12px);box-shadow:0 0 18px rgba(59,130,255,.3)}
+.round{width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;
+  background:#2f6bff;color:#fff;cursor:pointer;box-shadow:0 0 14px rgba(59,130,255,.8);font-size:.95rem}
+.muted{color:var(--muted)} .small{font-size:.8rem}
+input,textarea{
+  width:100%;padding:12px 16px;border-radius:14px;
+  background:rgba(8,20,60,.55);border:1px solid var(--glass-line);
+  color:var(--text);font:400 .95rem 'Poppins',sans-serif;outline:none;
+}
+input:focus,textarea:focus{border-color:var(--blue-soft);box-shadow:0 0 12px rgba(59,130,255,.5)}
+input::placeholder,textarea::placeholder{color:#7f95c8}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:18px 34px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.7rem;text-shadow:var(--glow)}
+.heart-ico{font-size:2.2rem;color:var(--blue);text-shadow:var(--glow);line-height:1}
+.nav{display:flex;gap:4px;padding:6px}
+.nav a{padding:10px 18px;border-radius:999px;font-size:.92rem;color:var(--muted);transition:.2s;white-space:nowrap}
+.nav a:hover{color:#fff}
+.nav a.active{background:rgba(59,130,255,.55);color:#fff;box-shadow:0 0 16px rgba(59,130,255,.7)}
+.music{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 18px;font-size:.9rem}
+
+/* ===== halaman ===== */
+main{padding:10px 34px 120px;max-width:1500px;margin:0 auto}
+.page{display:none;animation:fade .45s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0}
+.page-head h2{font-size:3rem;text-shadow:var(--glow)}
+
+/* ===== HOME ===== */
+.home-grid{display:grid;grid-template-columns:1fr 360px;gap:30px;min-height:calc(100vh - 230px);align-items:center}
+.hero-text{padding-left:20px}
+.welcome{font-size:2.6rem;text-shadow:var(--glow);margin-left:20px}
+.title{font-size:clamp(6rem,13vw,10.5rem);line-height:.95;text-shadow:var(--glow);margin:-6px 0 10px}
+.outline-heart{font-size:.4em;vertical-align:top;color:transparent;-webkit-text-stroke:2px #fff;filter:drop-shadow(0 0 10px var(--blue))}
+.tagline{font-style:italic;font-size:1.25rem;line-height:1.7;margin:0 0 26px 20px;color:#e3ecff}
+.hero-text .btn{margin-left:50px}
+.iloveyou{font-size:2.3rem;margin:60px 0 0 20px;text-shadow:var(--glow);transform:rotate(-6deg);display:inline-block}
+
+.side{display:flex;flex-direction:column;gap:26px}
+.counter-card{padding:26px 24px;text-align:center}
+.counter-head{display:flex;gap:10px;justify-content:center;font-size:1.05rem;margin-bottom:4px}
+.counter-num{font-size:6rem;font-weight:600;line-height:1.1;text-shadow:var(--glow)}
+.counter-unit{font-size:3rem;margin-top:-10px;text-shadow:var(--glow)}
+.counter-foot{font-size:.95rem;color:#d6e3ff;margin-top:6px}
+.quick{padding:8px 24px}
+.quick a{display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-weight:500;border-bottom:1px solid rgba(120,170,255,.25)}
+.quick a:last-child{border:0}
+.quick a span{color:var(--blue-soft);font-size:1.5rem}
+.quick a:hover{color:var(--blue-soft)}
+
+/* ===== galeri ===== */
+.gallery{columns:4 240px;column-gap:18px}
+.gallery .item{break-inside:avoid;margin-bottom:18px;position:relative;overflow:hidden;cursor:pointer}
+.gallery img{width:100%;display:block;border-radius:22px 22px 0 0}
+.gallery .cap{padding:12px 16px;font-size:.9rem}
+.gallery .cap small{display:block;color:var(--muted);margin-top:3px}
+.del{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(5,13,36,.75);color:#fff;opacity:0;transition:.2s}
+.item:hover .del,.msg:hover .del,.tl-item:hover .del{opacity:1}
+.add-box{padding:18px;display:flex;flex-direction:column;gap:12px;margin-bottom:22px;max-width:560px}
+.add-box img{max-height:260px;object-fit:contain;border-radius:14px}
+.row{display:flex;gap:10px}
+.empty{color:var(--muted);text-align:center;padding:50px 0;font-style:italic}
+
+/* ===== chat ===== */
+.chat{display:flex;flex-direction:column;height:calc(100vh - 290px);min-height:380px;max-width:820px;margin:auto}
+.chat-list{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:72%;padding:11px 16px;border-radius:20px;position:relative;line-height:1.5;word-break:break-word}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#2f6bff,#4d8dff);border-bottom-right-radius:6px;box-shadow:0 0 14px rgba(59,130,255,.5)}
+.msg.them{align-self:flex-start;background:rgba(10,28,80,.75);border:1px solid var(--glass-line);border-bottom-left-radius:6px}
+.msg img{max-width:100%;border-radius:14px;margin-bottom:6px;display:block;cursor:pointer}
+.msg time{display:block;font-size:.7rem;opacity:.7;margin-top:4px}
+.msg .del{top:-8px;right:-8px;width:24px;height:24px;font-size:.7rem}
+.chat-form{display:flex;gap:10px;padding:14px;border-top:1px solid var(--glass-line);align-items:center}
+.attach{flex:none}
+
+/* ===== kenangan ===== */
+.mem-form{max-width:640px}
+.timeline{position:relative;max-width:760px;margin:20px auto 0;padding-left:34px;border-left:2px solid var(--glass-line)}
+.tl-item{position:relative;padding:18px 22px;margin-bottom:22px}
+.tl-item::before{content:'♥';position:absolute;left:-52px;top:16px;color:var(--blue);font-size:1.3rem;text-shadow:var(--glow);background:var(--bg);border-radius:50%;width:34px;text-align:center}
+.tl-item h3{font-size:1.1rem}
+.tl-item .date{color:var(--blue-soft);font-size:.85rem;margin:2px 0 8px}
+.tl-item .del{top:10px;right:10px}
+
+/* ===== profil ===== */
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:860px;margin:auto}
+.prof-card{padding:28px;display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
+.avatar-wrap{align-self:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.avatar-wrap img,.partner-av{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);box-shadow:var(--glow);align-self:center}
+.avatar-wrap small{color:var(--muted)}
+
+/* ===== footer, dll ===== */
+.footer{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:15}
+.made{padding:12px 34px;font-size:.92rem;pointer-events:auto}
+.to-top{position:fixed;right:26px;bottom:26px;width:54px;height:54px;font-size:1.4rem;z-index:16}
+
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(3,8,24,.82);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+.overlay.show{display:grid}
+.login-box{padding:36px;width:min(400px,100%);display:flex;flex-direction:column;gap:14px;text-align:center}
+.login-box .big{font-size:4rem;text-shadow:var(--glow)}
+.err{color:#ff8aa0;font-size:.85rem;min-height:1em}
+.modal-box{padding:34px;max-width:440px;text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center}
+#modalBody{font-size:1.15rem;line-height:1.7}
+#lightbox img{max-width:94vw;max-height:90vh;border-radius:16px;box-shadow:var(--glow)}
+
+.float-heart{position:fixed;bottom:-30px;z-index:60;pointer-events:none;color:#6ea5ff;text-shadow:var(--glow);animation:rise 3.2s ease-in forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+/* ===== responsif ===== */
+@media(max-width:1050px){
+  .topbar{flex-wrap:wrap;justify-content:center;padding:14px}
+  .nav{order:3;width:100%;overflow-x:auto}
+  .home-grid{grid-template-columns:1fr}
+  .hero-text{padding:0}
+}
+@media(max-width:640px){
+  main{padding:10px 16px 130px}
+  .welcome{font-size:2rem;margin-left:0}
+  .tagline,.hero-text .btn,.iloveyou{margin-left:0}
+  .counter-num{font-size:4.5rem}
+  .music-title{display:none}
+  .page-head h2{font-size:2.3rem}
+  .chat{height:calc(100vh - 330px)}
+  .msg{max-width:86%}
+  .petals{width:200px;height:200px}
+}

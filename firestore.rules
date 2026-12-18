@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // GANTI dengan 2 email milik kalian berdua.
+    // Hanya dua akun ini yang boleh membaca/menulis data.
+    function isCouple() {
+      return request.auth != null &&
+        request.auth.token.email in [
+          'email-kamu@gmail.com',
+          'email-pasanganmu@gmail.com'
+        ];
+    }
+
+    match /users/{uid} {
+      allow read: if isCouple();
+      allow write: if isCouple() && request.auth.uid == uid;
+    }
+
+    match /settings/{id} {
+      allow read, write: if isCouple();
+    }
+
+    // pesan, foto, kenangan: baca berdua, ubah/hapus hanya milik sendiri
+    match /{col}/{id} {
+      allow read: if isCouple() && col in ['messages','photos','memories'];
+      allow create: if isCouple() && col in ['messages','photos','memories']
+                    && request.resource.data.from == request.auth.uid;
+      allow delete: if isCouple() && col in ['messages','photos','memories']
+                    && resource.data.from == request.auth.uid;
+    }
+  }
+}
